@@ -1,4 +1,4 @@
-from os import stat
+
 import sys
 from pathlib import Path
 
@@ -12,8 +12,8 @@ OVERLAP = 32
 Row =  tuple[str , int ,str]
 
 def chunks(text: str, size: int = SIZE, overlap: int = OVERLAP) -> list[str]:
-    if not 0 <= overlap <= size:
-        raise ValueError("ovrlap errone")
+    if not 0 <= overlap < size:
+        raise ValueError("overlap errone")
     words = text.split()
     step = size - overlap
     out = []

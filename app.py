@@ -13,10 +13,9 @@ from fastapi import FastAPI , File , HTTPException ,UploadFile
 from langchain_ollama import ChatOllama
 from pydantic import BaseModel , Field
 import embeddings
-from ingest import OVERLAP , SIZE, extract, Row
+from ingest import OVERLAP , SIZE, extract
 
 HERE = Path(__file__).resolve().parent
-DB = HERE
 DB = HERE / "index.db"
 CHAT_MODEL = "qwen3.5:2b"
 
@@ -112,7 +111,7 @@ def passages_by_id(collection: str , ids : list[int]) -> dict[int,dict]:
 
 @app.post("/index")
 def index_pdf(file: UploadFile = File(...)):
-    filename = Path(file.filename or "attention.pdf").name
+    filename = Path(file.filename or "upload.pdf").name
     if not filename.lower().endswith(".pdf"):
         raise HTTPException(400,"Upload a .pdf file")
     data = file.file.read(MAX_BYTES+1)
